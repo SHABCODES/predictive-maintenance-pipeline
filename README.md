@@ -24,13 +24,6 @@ graph TD
     
     POD1 -->|Metrics| Prom[Prometheus]
     
-    subgraph Terraform
-    DB[(PostgreSQL)]
-    end
-    
-    POD1 -->|Read/Write| DB
-    POD2 -->|Read/Write| DB
-    
     subgraph GitHub Actions CI
     Code[Push Code] --> Test[Pytest]
     Test --> Build[Docker Build & Push]
@@ -107,21 +100,17 @@ enforced by an assertion plus a dedicated test.
 You can run the full stack locally using `kind` and `helm`:
 
 ```bash
-# 1. Provision the local Postgres database via Terraform
-cd terraform
-terraform init
-terraform apply -auto-approve
-cd ..
-
-# 2. Start a local Kubernetes cluster
+# 1. Start a local Kubernetes cluster
 kind create cluster
 
-# 3. Deploy the application via Helm
+# 2. Deploy the application via Helm
 helm install predictive-maintenance ./helm/predictive-maintenance/
 
-# 4. Port-forward the service to your local machine
+# 3. Port-forward the service to your local machine
 kubectl port-forward svc/predictive-maintenance 8000:80
 ```
+
+*(Note: `terraform/` provisions a standalone local PostgreSQL container for IaC demonstration; the inference API does not currently connect to PostgreSQL.)*
 
 ### Local Development (Python)
 
@@ -131,7 +120,7 @@ pip install -r requirements.txt
 # Run the full pipeline: ETL → train → evaluate → save model + plots
 python main.py
 
-# Run the test suite (20 tests)
+# Run the test suite (24 tests)
 pytest tests/ -v
 
 # Serve predictions
@@ -140,7 +129,7 @@ uvicorn api:app --reload
 
 ### Local Development (Docker Compose)
 
-Bring up the app and its PostgreSQL dependency together:
+Bring up the app alongside a local PostgreSQL container (the API does not currently read or write PostgreSQL):
 ```bash
 docker compose up -d
 ```
