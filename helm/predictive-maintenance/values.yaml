@@ -1,10 +1,10 @@
 replicaCount: 1
 
 image:
-  repository: ghcr.io/username/predictive-maintenance
+  repository: ghcr.io/shabcodes/predictive-maintenance
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: ""
+  tag: "latest"
 
 nameOverride: ""
 fullnameOverride: ""
@@ -70,9 +70,3 @@ env:
   WINDOW_SIZE: "5"
   FAILURE_THRESHOLD: "30"
   LOG_LEVEL: "INFO"
-  DB_HOST: "predictive-maintenance-postgres"
-  DB_NAME: "maintenance"
-  DB_USER: "postgres"
-
-secret:
-  DB_PASSWORD: "change_me_in_prod"
